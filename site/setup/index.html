@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Capri Setup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">CAPRI // SETUP</p>
+      <h1>Configure a <span class="accent">Capri</span> em três passos</h1>
+      <p class="lead">Pegue as chaves, cole aqui e leve um único código para o app. Tudo acontece no navegador, nada é enviado a servidor.</p>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="titulo-groq">
+        <div class="panel-inner">
+          <p class="panel-kicker">Passo 1 · Conversa</p>
+          <h2 id="titulo-groq">Chave da Groq</h2>
+          <ol class="steps">
+            <li>Abra o <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console da Groq</a> e entre na conta, que é grátis.</li>
+            <li>Toque em Create API Key, dê um nome e copie a chave.</li>
+            <li>Cole a chave abaixo. Ela começa com gsk_.</li>
+          </ol>
+          <label for="groq">Chave da Groq</label>
+          <input id="groq" type="text" placeholder="gsk_..." autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-fish">
+        <div class="panel-inner">
+          <p class="panel-kicker">Passo 2 · Voz (opcional)</p>
+          <h2 id="titulo-fish">Chave e voz do Fish Audio</h2>
+          <ol class="steps">
+            <li>Entre em <a href="https://fish.audio" target="_blank" rel="noopener">fish.audio</a> e crie uma conta.</li>
+            <li>No painel, abra a área de API, crie uma chave e cole abaixo.</li>
+            <li>Escolha uma voz na biblioteca. O ID da voz é o código longo no endereço da página da voz (ou no botão de copiar ID).</li>
+          </ol>
+          <label for="fishkey">Chave do Fish Audio</label>
+          <input id="fishkey" type="text" placeholder="chave do Fish Audio" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <label for="fishvoice">ID da voz</label>
+          <input id="fishvoice" type="text" placeholder="ID da voz" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <p class="hint">Sem voz, a Capri responde só por texto; dá para voltar depois e gerar um novo código.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-codigo">
+        <div class="panel-inner">
+          <p class="panel-kicker">Passo 3 · Código</p>
+          <h2 id="titulo-codigo">Gerar o código</h2>
+          <button id="generate" class="btn btn-primary" type="button">Gerar código</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+
+          <div id="result" class="result" hidden>
+            <label for="code">Seu código</label>
+            <textarea id="code" class="code" rows="3" readonly spellcheck="false"></textarea>
+            <button id="copy" class="btn btn-secondary" type="button">Copiar código</button>
+            <p class="hint">No app: Ajustes → Colar código do site → cole e toque em Importar. A conversa e a voz ficam prontas.</p>
+          </div>
+
+          <p class="warn">Guarde o código só para você. Ele contém as suas chaves. Quem tiver o código pode usar suas contas na Groq e no Fish Audio.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
